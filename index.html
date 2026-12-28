@@ -55,7 +55,7 @@ nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
 .gr h3{font-size:21px;margin-top:18px;line-height:1.2}.gr p{margin:8px 0 16px}
 @media(max-width:900px){.duo,.duo+.duo{grid-template-columns:minmax(0,1fr)}.duo+.duo .vid{order:0}.gr article,.gr article:nth-child(-n+2){grid-column:span 3}}@media(max-width:600px){.gr article,.gr article:nth-child(-n+2){grid-column:1/-1}}
 </style>
-<section class="sec w" id="projets"><h2>Huit projets, huit courtes vidéos</h2>
+<section class="sec w" id="projets"><h2>Huit projets, une vidéo chacun</h2>
 <h3 class="sous" style="margin-top:28px">Un rapport qu’on visite en 3D</h3><div id="trois"></div>
 <h3 class="sous">Des applications pour travailler sans se perdre</h3><div id="apps"></div>
 <h3 class="sous">Des tableaux de bord pour décider</h3><div class="gr" id="tab"></div>
@@ -89,14 +89,14 @@ const G='https://github.com/jeffersonkuku/',A=G+'jefferson-Mawapanga-Saku/tree/m
 const LIENS={github:G.slice(0,-1),linkedin:'https://www.linkedin.com/in/jefferson-mawapanga-saku-604b72191/',malt:'https://www.malt.com/profile/jeffersonmawapanga'};
 /* ---- Projets : t titre, d durée, c deux phrases, g lien GitHub ; la vidéo est video/<nom>.mp4 et l'image img/<nom>.webp ---- */
 const P={
-bat3d:{t:'Des bâtiments en 3D',d:'0:15',g:B+'powerbi-maintenance-3d-portfolio',c:'Un rapport Power BI de maintenance où l’on se promène en 3D. On survole les bâtiments, on entre dans une pièce et on voit chaque appareil.'},
-ticket:{t:'Suivi des demandes',d:'0:18',g:A+'power-platform-ticketing-system',c:'Une application pour créer une demande, la confier à la bonne équipe et la suivre jusqu’à la fin. Plus rien ne se perd dans les e-mails.'},
-hub:{t:'Guide pour les techniciens',d:'0:18',g:A+'building-operations-hub',c:'Le technicien choisit le site, le bâtiment, puis l’appareil. Il trouve tout de suite la bonne procédure ou le bon contact.'},
+bat3d:{t:'Des bâtiments en 3D',d:'1:05',g:B+'powerbi-maintenance-3d-portfolio',c:'Un rapport Power BI de maintenance où l’on se promène en 3D. On entre dans un bâtiment, on clique sur un appareil, et on voit ce qui s’arrête s’il tombe en panne.'},
+ticket:{t:'Suivi des demandes',d:'0:33',g:A+'power-platform-ticketing-system',c:'Une application pour créer une demande, la confier à la bonne équipe et la suivre jusqu’à la fin. Plus rien ne se perd dans les e-mails.'},
+hub:{t:'Guide pour les techniciens',d:'0:32',g:A+'building-operations-hub',c:'Le technicien choisit le site, le bâtiment, puis l’appareil. Il trouve tout de suite la bonne procédure ou le bon contact.'},
 tour:{t:'Tour de contrôle des achats',d:'1:13',g:B+'powerbi-procurement-financial-control-tower',c:'On coche ses choix, et on voit tout de suite si l’année finit sous le budget. Quel fournisseur prendre, quel site aider, quoi faire d’un retard : le rapport compare et la 3D montre.'},
-sla:{t:'Délais et pénalités',d:'0:15',g:B+'powerbi-sla-penalties-portfolio',c:'Est-ce qu’on intervient à temps ? Où prend-on du retard, et pourquoi ? Site par site, équipe par équipe.'},
-p2:{t:'Achats et sous-traitance',d:'0:13',g:B+'powerbi-p2-consumables-financial-monitoring',c:'Ce qui est commandé, facturé, et ce qui reste à facturer.'},
-fin:{t:'Pilotage financier',d:'0:14',g:B+'powerbi-financial-pilotage-portfolio',c:'De la vue générale jusqu’à la commande qui explique l’écart.'},
-bud:{t:'Budget des consommables',d:'0:11',g:B+'powerbi-procurement-budget-portfolio',c:'Combien il reste à dépenser, et quelles commandes l’expliquent.'}};
+sla:{t:'Délais et pénalités',d:'1:07',g:B+'powerbi-sla-penalties-portfolio',c:'33 demandes ce matin, 6 techniciens : dans quel ordre les traiter ? Le rapport cherche l’ordre qui coûte le moins, place les équipes et donne le prix d’un délai plus court.'},
+p2:{t:'Achats et sous-traitance',d:'1:05',g:B+'powerbi-p2-consumables-financial-monitoring',c:'Payer cette facture, ou la bloquer ? Qui appeler avant la fin de l’année ? Quel contrat renégocier ? Chaque graphique mène à une décision.'},
+fin:{t:'Pilotage financier',d:'1:05',g:B+'powerbi-financial-pilotage-portfolio',c:'On ouvre les cases pour trouver d’où vient l’écart. Puis on glisse les paiements d’une semaine à l’autre pour garder assez d’argent en banque.'},
+bud:{t:'Budget des consommables',d:'1:05',g:B+'powerbi-procurement-budget-portfolio',c:'Le budget est un réservoir : on voit le jour où il sera vide. On ferme les robinets un par un, jusqu’à tenir l’année.'}};
 const $=i=>document.getElementById(i),doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-l]').forEach(a=>a.href=LIENS[a.dataset.l]);
 const carte=(k,c)=>`<article class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="img/${k}.webp" src="video/${k}.mp4"></video><button class="jouer" aria-label="Lire la vidéo : ${P[k].t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${P[k].d}</small></button></div><div><h3>${P[k].t}</h3><p>${P[k].c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">Voir le détail sur GitHub</a></div></article>`;
