@@ -120,7 +120,12 @@ const entree=()=>{if(!actif||qui)return;const m=Date.now(),v=lire('jms-visite')|
 function signal(type,nom){if(!actif)return;entree();const k=type+nom;if(deja.has(k))return;deja.add(k);poste({video:'Portfolio : vidéo regardée - ',github:'Portfolio : parti sur GitHub - ',lien:'Portfolio : parti sur '}[type]+nom,{[{video:'Vidéo',github:'Projet',lien:'Lien ouvert'}[type]]:nom,...fiche()});qui.d=Date.now();ecrire('jms-visite',qui)}
 const NOMS={github:'mon profil GitHub',linkedin:'LinkedIn',malt:'Malt'},sortie=e=>{const a=e.target.closest('a[data-g],a[data-l]');if(!a||e.type==='auxclick'&&e.button!==1)return;a.dataset.g?signal('github',P[a.dataset.g].t):signal('lien',NOMS[a.dataset.l])};
 document.addEventListener('click',sortie);document.addEventListener('auxclick',sortie);
-if(actif){setTimeout(()=>{if(document.visibilityState==='visible')entree();else document.addEventListener('visibilitychange',entree,{once:true})},2500);
+/* ?test : remet cet appareil dans le comptage, envoie un message tout de suite et affiche la réponse du service */
+if(U.has('test')&&CLE){try{localStorage.removeItem('jms-non');localStorage.removeItem('jms-visite')}catch(e){}
+ const z=document.createElement('p');z.style.cssText='margin:0;padding:16px;background:#1a1814;color:#fff;max-width:none;font-weight:700;text-align:center';z.setAttribute('role','status');z.textContent='Essai en cours…';document.body.prepend(z);
+ const f=new FormData();f.append('access_key',CLE);f.append('subject','Portfolio : essai');f.append('from_name','Mon portfolio');f.append('message','Essai envoyé depuis '+appareil()+', le '+quand(Date.now()));
+ fetch('https://api.web3forms.com/submit',{method:'POST',body:f,headers:{Accept:'application/json'}}).then(async q=>{const t=await q.text();let m=t;try{const j=JSON.parse(t);m=j.message||j.body?.message||t}catch(e){}z.textContent=q.ok?'Message envoyé. Regarde ta boîte et les indésirables. ('+m.slice(0,160)+')':'Refusé par le service, code '+q.status+' : '+m.slice(0,220)}).catch(e=>{z.textContent='Pas de réponse du service : '+e.message+'. Un bloqueur de publicité peut en être la cause.'})}
+else if(actif){setTimeout(()=>{if(document.visibilityState==='visible')entree();else document.addEventListener('visibilitychange',entree,{once:true})},2500);
  $('pied').insertAdjacentHTML('beforeend',' · Je suis prévenu des visites, des vidéos lues et des liens ouverts, avec le type d’appareil, la langue et le fuseau horaire. Votre nom n’est pas relevé. <button id="non">Ne pas me compter</button>');
  $('non').onclick=()=>{actif=false;try{localStorage.removeItem('jms-visite')}catch(e){}ecrire('jms-non',1);$('non').outerHTML='C’est noté.'}}
 }</script></body></html>
