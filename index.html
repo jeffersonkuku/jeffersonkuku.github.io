@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jefferson Mawapanga Saku</title>
+<meta name="description" content="Portfolio de Jefferson Mawapanga Saku : applications Power Apps, automatisations et tableaux de bord Power BI, chacun présenté en une courte vidéo.">
+<meta property="og:title" content="Jefferson Mawapanga Saku"><meta property="og:description" content="Applications, automatisations et tableaux de bord Power BI, en courtes vidéos."><meta property="og:type" content="website"><meta property="og:url" content="https://jeffersonkuku.github.io/"><meta property="og:image" content="https://jeffersonkuku.github.io/img/partage.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23ffc61a%27/%3E%3Cpath d=%27M19 7v12a5 5 0 0 1-10 0%27 fill=%27none%27 stroke=%27%231a1814%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1b17);--ink:light-dark(#1a1814,#f5f0e4);--sub:light-dark(#57524a,#bdb5a4);--line:light-dark(#dedad2,#3b372f);--jaune:#ffc61a;--noir:#1a1814;--bleu:light-dark(#0a55c4,#7db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;max-width:62ch;text-wrap:pretty}img,video{display:block;width:100%;height:auto}a{color:var(--bleu)}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.b{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;min-height:46px;padding:0 20px;border-radius:8px;border:2px solid currentColor;font:700 16px "Red Hat Text",sans-serif;text-decoration:none;color:inherit;background:none;cursor:pointer}
+.b.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.b:disabled{opacity:.35;cursor:default}.b:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}.r{display:flex;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.haut{background:var(--jaune);color:var(--noir);--ink:#1a1814;--bg:#ffc61a;--bleu:#1a1814}
+nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding-block:18px}nav a{color:inherit;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
+.une{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(16px,3vw,40px) 0 clamp(36px,6vw,76px) max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px))}
+.une h1{font-size:clamp(34px,4.1vw,52px)}.une p{margin:20px 0 28px;font-size:19px}
+.une figure{margin:0;border-radius:14px 0 0 14px;overflow:hidden;background:#33421f}.une video{aspect-ratio:16/10;object-fit:cover;transform:scale(1.02)}
+.une .p{color:#ffc61a}
+@media(max-width:600px){nav{padding-block:12px 0}nav b{width:100%}}@media(max-width:860px){.une{grid-template-columns:minmax(0,1fr);padding-right:0}.une>div{padding-right:16px}}
+</style>
+<header class="haut">
+<nav class="w"><b>Jefferson Mawapanga Saku</b><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+<div class="une"><div><h1>Je rends simples les outils compliqués.</h1>
+<p>Applications, automatisations et tableaux de bord Power BI. Chacun doit trouver la bonne information en quelques clics.</p>
+<div class="r"><a class="b p" href="#projets">Voir les projets</a><a class="b" data-l="github" target="_blank" rel="noopener">Mon GitHub</a></div></div>
+<figure><video id="boucle" muted loop playsinline autoplay preload="metadata" poster="img/boucle.webp" src="video/boucle.mp4" aria-label="Aperçu de plusieurs projets : applications et tableaux de bord"></video></figure></div>
+</header>
+
+<style>
+.sec{padding-block:clamp(48px,7vw,96px)}.sec h2{font-size:clamp(30px,4vw,46px)}.tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:32px}
+.tete p{font-size:18px}
+.mini{color:var(--sub);font-size:14.5px;margin-top:12px;max-width:none}
+@media(max-width:900px){.tete{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}.duo+.duo{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.duo+.duo .vid{order:2}
+.vid{position:relative;border-radius:12px;overflow:hidden;background:#1a1814;border:1px solid var(--line)}.vid video{aspect-ratio:16/9;object-fit:cover}
+.jouer{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}.jouer i{width:76px;height:76px;border-radius:50%;background:var(--jaune);display:grid;place-items:center;box-shadow:0 4px 22px #0006;transition:transform .2s}.jouer:hover i{transform:scale(1.08)}.jouer svg{width:30px;height:30px;margin-left:5px;fill:var(--noir)}.jouer small{position:absolute;right:12px;top:12px;background:#1a1814e6;color:#fff;border-radius:6px;padding:3px 9px;font:500 14px "Red Hat Text",sans-serif;font-variant-numeric:tabular-nums}.lance .jouer{display:none}
+.duo h3{font-size:28px}.duo p,.gr p{margin:12px 0 20px;color:var(--sub)}
+.sous{font-size:24px;margin-top:72px}.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px;margin-top:28px}.gr article{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.gr article:nth-child(-n+2){grid-column:span 3}.gr .vid{width:100%}.gr p{flex:1}
+.gr h3{font-size:21px;margin-top:18px;line-height:1.2}.gr p{margin:8px 0 16px}
+@media(max-width:900px){.duo,.duo+.duo{grid-template-columns:minmax(0,1fr)}.duo+.duo .vid{order:0}.gr article,.gr article:nth-child(-n+2){grid-column:span 3}}@media(max-width:600px){.gr article,.gr article:nth-child(-n+2){grid-column:1/-1}}
+</style>
+<section class="sec w" id="projets"><h2>Sept projets, sept courtes vidéos</h2>
+<h3 class="sous" style="margin-top:28px">Des applications pour travailler sans se perdre</h3><div id="apps"></div>
+<h3 class="sous">Des tableaux de bord pour décider</h3><div class="gr" id="tab"></div>
+<p class="mini" style="margin-top:36px">Les données montrées sont anonymisées ou inventées.</p></section>
+
+<style>
+.bande{background:var(--jaune);color:var(--noir)}.bande h2{max-width:18ch}.fil{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.fil li{border-top:4px solid var(--noir);padding:18px 24px 0 0;position:relative}.fil li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--noir)}.fil b{font:800 21px "Red Hat Display",sans-serif;display:block;margin-bottom:6px}
+@media(max-width:800px){.fil{grid-template-columns:minmax(0,1fr)}.fil li{border-top:0;border-left:4px solid var(--noir);padding:0 0 26px 26px}.fil li::before{top:0;left:-12px}}
+</style>
+<section class="bande sec"><div class="w"><h2>Je pars toujours de la personne qui va s’en servir</h2>
+<ol class="fil"><li><b>Comprendre</b>Ce que la personne doit réussir à faire.</li><li><b>Simplifier</b>Un écran clair, sans connaître les fichiers derrière.</li><li><b>Automatiser</b>Les relances et les copies se font toutes seules.</li><li><b>Mesurer</b>On voit où ça bloque, et on corrige.</li></ol></div></section>
+
+<style>.par{list-style:none;margin:32px 0 0;padding:0}.par li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px 40px;padding:24px 0;border-top:1px solid var(--line)}.par span{color:var(--sub);font-weight:500}.par h3{font-size:22px;line-height:1.2;margin-bottom:8px}@media(max-width:700px){.par li{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="sec w" id="parcours" style="padding-bottom:0"><h2>Mon parcours</h2><ol class="par">
+<li><span>2026, en Australie</span><div><h3>Une année pour l’anglais</h3><p>Séjour linguistique. Retour en France en février 2027.</p></div></li>
+<li><span>Juin à septembre 2026</span><div><h3>Indépendant Power Platform et analyse métier</h3><p>Comprendre le besoin, puis construire l’application et les automatisations qui vont avec.</p></div></li>
+<li><span>Avant</span><div><h3>Ingénieur méthodes, outils et Power Platform</h3><p>Partir des données de maintenance pour réduire les pannes, mieux prévoir les visites et prévenir les bonnes personnes plus tôt.</p></div></li></ol></section>
+
+<style>.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}.fin dl{margin:0;display:grid;gap:14px}.fin dt{font-weight:700}.fin dd{margin:0;color:var(--sub)}@media(max-width:800px){.fin{grid-template-columns:minmax(0,1fr)}}footer button{background:none;border:0;padding:0;font:inherit;color:var(--bleu);text-decoration:underline;cursor:pointer;min-height:32px}footer{border-top:1px solid var(--line);padding-block:22px;color:var(--sub);font-size:14.5px}</style>
+<section class="sec w fin" id="contact"><div><h2>Un projet à simplifier ?</h2><p style="margin:16px 0 26px;font-size:18px">Écrivez-moi sur LinkedIn ou sur Malt.</p>
+<div class="r"><a class="b p" data-l="linkedin" target="_blank" rel="noopener">LinkedIn</a><a class="b" data-l="malt" target="_blank" rel="noopener">Malt</a><a class="b" data-l="github" target="_blank" rel="noopener">GitHub</a></div></div>
+<dl><div><dt>Applications</dt><dd>Power Apps, Power Automate, SharePoint, Microsoft 365</dd></div><div><dt>Données</dt><dd>Power BI, Power Query, DAX, modèle de données</dd></div><div><dt>Terrain</dt><dd>Maintenance de bâtiments, achats, suivi des délais</dd></div></dl></section>
+</main>
+<footer><div class="w" id="pied">Jefferson Mawapanga Saku</div></footer>
+
+<script>{
+/* ---- Réglages ---- */
+const CLE='da9da822-35fa-4004-9cf5-a4eb69d84f25';   /* clé Web3Forms : les e-mails partent dès qu'elle est remplie */
+const G='https://github.com/jeffersonkuku/',A=G+'jefferson-Mawapanga-Saku/tree/main/projects/',B=G+'powerbi-portfolio-projects/tree/main/';
+const LIENS={github:G.slice(0,-1),linkedin:'https://www.linkedin.com/in/jefferson-mawapanga-saku-604b72191/',malt:'https://www.malt.com/profile/jeffersonmawapanga'};
+/* ---- Projets : t titre, d durée, c deux phrases, g lien GitHub ; la vidéo est video/<nom>.mp4 et l'image img/<nom>.webp ---- */
+const P={
+ticket:{t:'Suivi des demandes',d:'0:18',g:A+'power-platform-ticketing-system',c:'Une application pour créer une demande, la confier à la bonne équipe et la suivre jusqu’à la fin. Plus rien ne se perd dans les e-mails.'},
+hub:{t:'Guide pour les techniciens',d:'0:18',g:A+'building-operations-hub',c:'Le technicien choisit le site, le bâtiment, puis l’appareil. Il trouve tout de suite la bonne procédure ou le bon contact.'},
+tour:{t:'Tour de contrôle des achats',d:'0:15',g:B+'powerbi-procurement-financial-control-tower',c:'Budget, dépenses, commandes en cours et fournisseurs à risque dans un même rapport. Ce qui demande une action ressort en premier.'},
+sla:{t:'Délais et pénalités',d:'0:15',g:B+'powerbi-sla-penalties-portfolio',c:'Est-ce qu’on intervient à temps ? Où prend-on du retard, et pourquoi ? Site par site, équipe par équipe.'},
+p2:{t:'Achats et sous-traitance',d:'0:13',g:B+'powerbi-p2-consumables-financial-monitoring',c:'Ce qui est commandé, facturé, et ce qui reste à facturer.'},
+fin:{t:'Pilotage financier',d:'0:14',g:B+'powerbi-financial-pilotage-portfolio',c:'De la vue générale jusqu’à la commande qui explique l’écart.'},
+bud:{t:'Budget des consommables',d:'0:11',g:B+'powerbi-procurement-budget-portfolio',c:'Combien il reste à dépenser, et quelles commandes l’expliquent.'}};
+const $=i=>document.getElementById(i),doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-l]').forEach(a=>a.href=LIENS[a.dataset.l]);
+const carte=(k,c)=>`<article class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="img/${k}.webp" src="video/${k}.mp4"></video><button class="jouer" aria-label="Lire la vidéo : ${P[k].t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${P[k].d}</small></button></div><div><h3>${P[k].t}</h3><p>${P[k].c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">Voir le détail sur GitHub</a></div></article>`;
+$('apps').innerHTML=['ticket','hub'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['tour','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');
+/* ---- Vidéos ---- */
+const VS=[...document.querySelectorAll('video[data-v]')];
+document.addEventListener('click',e=>{const b=e.target.closest('.jouer');if(b){const v=b.previousElementSibling;b.parentElement.classList.add('lance');v.controls=true;v.play().catch(()=>{});v.focus({preventScroll:true})}});
+VS.forEach(v=>v.addEventListener('play',()=>{VS.forEach(o=>o!==v&&o.pause());signal('video',P[v.dataset.v].t)}));
+document.querySelectorAll('video').forEach(v=>v.addEventListener('contextmenu',e=>e.preventDefault()));
+if(doux()){$('boucle').removeAttribute('autoplay');$('boucle').pause()}
+/* ---- E-mails : visite, vidéo, clic vers GitHub ----
+   ?moi  : cet appareil n'est plus compté (à ouvrir une fois sur tes propres appareils)
+   ?de=eiffage : le nom écrit ici est repris dans l'e-mail, pour savoir quel lien a servi */
+const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const U=new URLSearchParams(location.search);if(U.has('moi'))ecrire('jms-non',1);
+const appareil=()=>{const a=navigator.userAgent;return(/iPhone/.test(a)?'iPhone':/iPad|Macintosh.*Mobile/.test(a)?'iPad':/Android/.test(a)?'Téléphone ou tablette Android':/Windows/.test(a)?'PC Windows':/Mac/.test(a)?'Mac':'Autre')+', '+(/Edg/.test(a)?'Edge':/Chrome|CriOS/.test(a)?'Chrome':/Firefox|FxiOS/.test(a)?'Firefox':/Safari/.test(a)?'Safari':'autre navigateur')};
+const quand=d=>new Date(d).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
+let actif=!!CLE&&!navigator.webdriver&&!lire('jms-non'),qui=null,envoyes=0;const deja=new Set();
+const poste=(sujet,o)=>{if(!actif||envoyes>=15)return;envoyes++;const f=new FormData();f.append('access_key',CLE);f.append('subject',sujet);f.append('from_name','Mon portfolio');for(const k in o)f.append(k,o[k]);fetch('https://api.web3forms.com/submit',{method:'POST',body:f,headers:{Accept:'application/json'},keepalive:true}).catch(()=>{})};
+const fiche=()=>({Personne:qui.n>1?'Déjà venue : visite n° '+qui.n+' (n° de visiteur '+qui.id+')':'Nouvelle (n° de visiteur '+qui.id+')',Lien:qui.de||'lien normal',Appareil:appareil(),Langue:navigator.language,'Fuseau horaire':Intl.DateTimeFormat().resolvedOptions().timeZone});
+const entree=()=>{if(!actif||qui)return;const m=Date.now(),v=lire('jms-visite')||{id:Math.random().toString(36).slice(2,6).toUpperCase(),n:0,p:m,d:0},neuve=m-v.d>18e5,avant=v.d;if(neuve)v.n++;const de=(U.get('de')||'').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40);if(de)v.de=de;v.d=m;ecrire('jms-visite',v);qui=v;
+ if(neuve)poste(v.n>1?'Portfolio : une personne est revenue (visite n° '+v.n+')'+(v.de?' - '+v.de:''):'Portfolio : nouvelle personne'+(v.de?' - '+v.de:''),{...fiche(),...(v.n>1?{'Dernière visite':quand(avant)}:{}),'Venue de':document.referrer?new URL(document.referrer).hostname:'lien direct'})};
+function signal(type,nom){if(!actif)return;entree();const k=type+nom;if(deja.has(k))return;deja.add(k);poste({video:'Portfolio : vidéo regardée - ',github:'Portfolio : parti sur GitHub - ',lien:'Portfolio : parti sur '}[type]+nom,{[{video:'Vidéo',github:'Projet',lien:'Lien ouvert'}[type]]:nom,...fiche()});qui.d=Date.now();ecrire('jms-visite',qui)}
+const NOMS={github:'mon profil GitHub',linkedin:'LinkedIn',malt:'Malt'},sortie=e=>{const a=e.target.closest('a[data-g],a[data-l]');if(!a||e.type==='auxclick'&&e.button!==1)return;a.dataset.g?signal('github',P[a.dataset.g].t):signal('lien',NOMS[a.dataset.l])};
+document.addEventListener('click',sortie);document.addEventListener('auxclick',sortie);
+if(actif){setTimeout(()=>{if(document.visibilityState==='visible')entree();else document.addEventListener('visibilitychange',entree,{once:true})},2500);
+ $('pied').insertAdjacentHTML('beforeend',' · Je suis prévenu des visites, des vidéos lues et des liens ouverts, avec le type d’appareil, la langue et le fuseau horaire. Votre nom n’est pas relevé. <button id="non">Ne pas me compter</button>');
+ $('non').onclick=()=>{actif=false;try{localStorage.removeItem('jms-visite')}catch(e){}ecrire('jms-non',1);$('non').outerHTML='C’est noté.'}}
+}</script></body></html>
