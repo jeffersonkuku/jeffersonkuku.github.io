@@ -55,8 +55,9 @@ nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
 .gr h3{font-size:21px;margin-top:18px;line-height:1.2}.gr p{margin:8px 0 16px}
 @media(max-width:900px){.duo,.duo+.duo{grid-template-columns:minmax(0,1fr)}.duo+.duo .vid{order:0}.gr article,.gr article:nth-child(-n+2){grid-column:span 3}}@media(max-width:600px){.gr article,.gr article:nth-child(-n+2){grid-column:1/-1}}
 </style>
-<section class="sec w" id="projets"><h2>Sept projets, sept courtes vidéos</h2>
-<h3 class="sous" style="margin-top:28px">Des applications pour travailler sans se perdre</h3><div id="apps"></div>
+<section class="sec w" id="projets"><h2>Huit projets, huit courtes vidéos</h2>
+<h3 class="sous" style="margin-top:28px">Un rapport qu’on visite en 3D</h3><div id="trois"></div>
+<h3 class="sous">Des applications pour travailler sans se perdre</h3><div id="apps"></div>
 <h3 class="sous">Des tableaux de bord pour décider</h3><div class="gr" id="tab"></div>
 <p class="mini" style="margin-top:36px">Les données montrées sont anonymisées ou inventées.</p></section>
 
@@ -88,6 +89,7 @@ const G='https://github.com/jeffersonkuku/',A=G+'jefferson-Mawapanga-Saku/tree/m
 const LIENS={github:G.slice(0,-1),linkedin:'https://www.linkedin.com/in/jefferson-mawapanga-saku-604b72191/',malt:'https://www.malt.com/profile/jeffersonmawapanga'};
 /* ---- Projets : t titre, d durée, c deux phrases, g lien GitHub ; la vidéo est video/<nom>.mp4 et l'image img/<nom>.webp ---- */
 const P={
+bat3d:{t:'Des bâtiments en 3D',d:'0:15',g:B+'powerbi-maintenance-3d-portfolio',c:'Un rapport Power BI de maintenance où l’on se promène en 3D. On survole les bâtiments, on entre dans une pièce et on voit chaque appareil.'},
 ticket:{t:'Suivi des demandes',d:'0:18',g:A+'power-platform-ticketing-system',c:'Une application pour créer une demande, la confier à la bonne équipe et la suivre jusqu’à la fin. Plus rien ne se perd dans les e-mails.'},
 hub:{t:'Guide pour les techniciens',d:'0:18',g:A+'building-operations-hub',c:'Le technicien choisit le site, le bâtiment, puis l’appareil. Il trouve tout de suite la bonne procédure ou le bon contact.'},
 tour:{t:'Tour de contrôle des achats',d:'0:15',g:B+'powerbi-procurement-financial-control-tower',c:'Budget, dépenses, commandes en cours et fournisseurs à risque dans un même rapport. Ce qui demande une action ressort en premier.'},
@@ -98,7 +100,7 @@ bud:{t:'Budget des consommables',d:'0:11',g:B+'powerbi-procurement-budget-portfo
 const $=i=>document.getElementById(i),doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-l]').forEach(a=>a.href=LIENS[a.dataset.l]);
 const carte=(k,c)=>`<article class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="img/${k}.webp" src="video/${k}.mp4"></video><button class="jouer" aria-label="Lire la vidéo : ${P[k].t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${P[k].d}</small></button></div><div><h3>${P[k].t}</h3><p>${P[k].c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">Voir le détail sur GitHub</a></div></article>`;
-$('apps').innerHTML=['ticket','hub'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['tour','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');
+$('trois').innerHTML=carte('bat3d','duo');$('apps').innerHTML=['ticket','hub'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['tour','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');
 /* ---- Vidéos ---- */
 const VS=[...document.querySelectorAll('video[data-v]')];
 document.addEventListener('click',e=>{const b=e.target.closest('.jouer');if(b){const v=b.previousElementSibling;b.parentElement.classList.add('lance');v.controls=true;v.play().catch(()=>{});v.focus({preventScroll:true})}});
