@@ -51,15 +51,20 @@ nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
 .vid{position:relative;border-radius:12px;overflow:hidden;background:#1a1814;border:1px solid var(--line)}.vid video{aspect-ratio:16/9;object-fit:cover}
 .jouer{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center end;padding:0 11% 0 0}.jouer i{width:clamp(56px,17%,76px);aspect-ratio:1;border-radius:50%;background:var(--jaune);display:grid;place-items:center;box-shadow:0 4px 22px #0006;transition:transform .2s}.jouer:hover i{transform:scale(1.08)}.jouer svg{width:30px;height:30px;margin-left:5px;fill:var(--noir)}.jouer small{position:absolute;right:12px;top:12px;background:#1a1814e6;color:#fff;border-radius:6px;padding:3px 9px;font:500 14px "Red Hat Text",sans-serif;font-variant-numeric:tabular-nums}.lance .jouer{display:none}.yt{display:inline-block;margin:0 0 0 18px;padding:10px 0;font-size:16px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .duo h3{font-size:28px}.duo p,.gr p{margin:12px 0 20px;color:var(--sub)}
-.sous{font-size:24px;margin-top:72px}.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px;margin-top:28px}.gr article{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.gr .vid{width:100%}.gr p{flex:1}
+.quoi{font-size:19px;color:var(--sub);margin:12px 0 0}#powerbi .gr{margin-top:64px}#powerbi .duo,#powerapps .duo:first-child{margin-top:36px}
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.choix a{display:block;padding:20px 24px;border:2px solid var(--ink);border-radius:12px;color:var(--sub);text-decoration:none;font-size:17px}.choix b{display:block;font:800 24px/1.2 "Red Hat Display",sans-serif;color:var(--ink);margin-bottom:4px}.choix a:hover{background:var(--jaune);border-color:var(--jaune);color:var(--noir)}.choix a:hover b{color:var(--noir)}
+.plat{background:light-dark(#f1eee7,#26231d)}@media(max-width:600px){.yt{display:block;margin-left:0}.choix{grid-template-columns:minmax(0,1fr)}}
+.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px;margin-top:28px}.gr article{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.gr .vid{width:100%}.gr p{flex:1}
 .gr h3{font-size:21px;margin-top:18px;line-height:1.2}.gr p{margin:8px 0 16px}
 @media(max-width:900px){.duo,.duo+.duo{grid-template-columns:minmax(0,1fr)}.duo+.duo .vid{order:0}.gr article{grid-column:span 3}}@media(max-width:600px){.gr article{grid-column:1/-1}}
 </style>
-<section class="sec w" id="projets"><h2>Neuf projets, une vidéo chacun</h2>
-<h3 class="sous" style="margin-top:28px">Un rapport qu’on visite en 3D</h3><div id="trois"></div>
-<h3 class="sous">Des applications pour travailler sans se perdre</h3><div id="apps"></div>
-<h3 class="sous">Des tableaux de bord pour décider</h3><div class="gr" id="tab"></div>
+<section class="sec w" id="projets" style="padding-bottom:0"><h2>Neuf projets, une vidéo chacun</h2>
+<div class="choix"><a href="#powerbi"><b>Power BI</b>7 rapports</a><a href="#powerapps"><b>Power Apps et Power Platform</b>2 applications</a></div></section>
+<section class="sec w" id="powerbi"><h2>Power BI</h2><p class="quoi">Des rapports pour comprendre les chiffres et décider.</p>
+<div id="trois"></div><div class="gr" id="tab"></div>
 <p class="mini" style="margin-top:36px">Les données montrées sont anonymisées ou inventées.</p></section>
+<section class="sec plat" id="powerapps"><div class="w"><h2>Power Apps et Power Platform</h2><p class="quoi">Des applications pour travailler sans se perdre, avec des tâches qui se font toutes seules.</p>
+<div id="apps"></div></div></section>
 
 <style>
 .bande{background:var(--jaune);color:var(--noir)}.bande h2{max-width:18ch}.fil{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
