@@ -172,7 +172,8 @@ const TX={
 "Portfolio de Jefferson Mawapanga Saku : applications Power Apps, automatisations et tableaux de bord Power BI, chacun présenté en une courte vidéo.": "Portfolio of Jefferson Mawapanga Saku: Power Apps, automations and Power BI dashboards, each shown in a short video."
 };
 const $=i=>document.getElementById(i),doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-let LG='fr';try{LG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jms-langue')||'fr'}catch(e){}if(LG!=='en')LG='fr';
+/* langue : celle du lien, sinon le dernier choix, sinon celle de l'appareil (français : français, tout le reste : anglais) */
+let LG='',AUTO=false;try{LG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jms-langue')||''}catch(e){}if(LG!=='en'&&LG!=='fr'){LG=/^fr/i.test(navigator.language||'fr')?'fr':'en';AUTO=LG==='en'}
 const tr=t=>LG==='en'&&TX[t]||t,p=k=>LG==='en'?{...P[k],...PE[k]}:P[k],film=k=>LG==='en'?`video/en/${k}.mp4?v=1`:`video/${k}.mp4?v=8`,affiche=k=>LG==='en'?`img/en/${k}.webp?v=1`:`img/${k}.webp?v=5`;
 /* en anglais, chaque lien GitHub mène à la page anglaise du projet */
 const depot=k=>LG==='en'?P[k].g.replace('/tree/','/blob/')+'/README.en.md':P[k].g;
@@ -220,7 +221,7 @@ const fiche=()=>({'Qui':(qui.de?qui.de+' (nom du lien envoyé), ':'')+'visiteur 
 const entree=()=>{if(!actif||qui)return;const m=Date.now(),v=lire('jms-visite-2')||{id:Math.random().toString(36).slice(2,6).toUpperCase(),n:0,d:0},neuve=m-v.d>18e5,avant=v.d,fait=(v.a||[]).slice(1).map(x=>x.slice(6));
  const de=(U.get('de')||'').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40);if(de)v.de=de[0].toUpperCase()+de.slice(1);
  if(neuve||!v.a){v.n+=neuve?1:0;v.a=[heure()+' arrive sur le site'];v.w={};v.l=[];v.s=0;v.h=0;v.f=0;v.r=source()}v.d=m;qui=v;garde();
- if(neuve)poste(v.n>1?'🔁 '+nomme()+' revient, visite n° '+v.n:'👋 '+(v.de||'Une nouvelle personne')+' visite ton portfolio',{'En bref':v.n>1?nomme()+' revient sur ton portfolio. Sa dernière visite : '+depuis(avant)+', le '+quand(avant)+'.':nomme()+' ouvre ton portfolio pour la première fois.',...(v.n>1?{'Avant':fait.length?fait.join('\n→ '):'Avait seulement parcouru la page.'}:{}),...fiche()})};
+ if(neuve)poste(v.n>1?'🔁 '+nomme()+' revient, visite n° '+v.n+(LG==='en'?', en anglais 🇬🇧':''):'👋 '+(v.de||'Une nouvelle personne')+' visite ton portfolio'+(LG==='en'?' en anglais 🇬🇧':''),{'En bref':v.n>1?nomme()+' revient sur ton portfolio. Sa dernière visite : '+depuis(avant)+', le '+quand(avant)+'.':nomme()+' ouvre ton portfolio pour la première fois.'+(AUTO?' Le site s’est mis en anglais tout seul, car son appareil est en '+langue()+'.':''),...(v.n>1?{'Avant':fait.length?fait.join('\n→ '):'Avait seulement parcouru la page.'}:{}),...fiche()})};
 function signal(type,nom){if(!actif)return;entree();if(type!=='video')sorti=Date.now();const k=type+nom;if(deja.has(k))return;deja.add(k);
  qui.a.push(heure()+({video:' lance la vidéo « '+nom+' »',github:' ouvre « '+nom+' » sur GitHub',lien:' ouvre '+nom}[type]));if(type==='video')qui.w[nom]=qui.w[nom]||0;else qui.l.push(type==='github'?nom+' (GitHub)':nom);qui.d=Date.now();garde();
  poste({video:'▶️ '+nomme()+' regarde « '+nom+' »',github:'↗️ '+nomme()+' va voir « '+nom+' » sur GitHub',lien:'↗️ '+nomme()+' ouvre '+nom}[type],{'En bref':{video:nomme()+' regarde la vidéo « '+nom+' ».',github:nomme()+' veut en savoir plus : le projet « '+nom+' » est ouvert sur GitHub.',lien:nomme()+' ouvre '+nom+' depuis ton portfolio.'}[type],'Son parcours':parcours(),...fiche()})}
