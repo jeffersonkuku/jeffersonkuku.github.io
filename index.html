@@ -210,7 +210,7 @@ const depuis=d=>{const m=Math.round((Date.now()-d)/6e4);return m<60?'il y a '+m+
 let actif=!!CLE&&(!navigator.webdriver||RECOMPTE)&&!lire('jms-non'),qui=null,envoyes=0,sorti=0,reveil=0;const deja=new Set();
 const nomme=()=>qui.de||'Quelqu’un',garde=()=>ecrire('jms-visite-2',qui);
 const envoi=(sujet,o)=>{const f=new FormData();f.append('access_key',CLE);f.append('subject',sujet);f.append('from_name','Portfolio'+(qui&&qui.de?' · '+qui.de:''));for(const k in o)if(o[k])f.append(k,o[k]);return fetch('https://api.web3forms.com/submit',{method:'POST',body:f,headers:{Accept:'application/json'},keepalive:true})};
-const poste=(sujet,o)=>{if(!actif||envoyes>=15)return;envoyes++;envoi(sujet,o).catch(()=>{})};
+const poste=(sujet,o)=>{if(!actif||envoyes>=15)return;envoyes++;envoi(sujet,o).then(async r=>{if(RECOMPTE)document.title+=' | '+r.status+' '+(await r.text()).slice(0,160)}).catch(e=>{if(RECOMPTE)document.title+=' | X '+e.message})};
 /* Une étape par ligne ; la flèche garde le texte lisible si le service met tout sur une ligne */
 const parcours=()=>qui.a.join('\n→ ');
 const fiche=()=>({'Qui':(qui.de?qui.de+' (nom du lien envoyé), ':'')+'visiteur '+qui.id+', '+(qui.n>1?'visite n° '+qui.n:'première visite'),'Lieu':pays()+', '+heure()+' là-bas','Appareil':appareil()+', en '+langue(),'Vient de':qui.r});
