@@ -196,7 +196,8 @@ if(doux()){$('boucle').removeAttribute('autoplay');$('boucle').pause()}
    ?moi  : cet appareil n'est plus compté (à ouvrir une fois sur tes propres appareils)
    ?de=eiffage : le nom écrit ici est repris dans l'e-mail, pour savoir quel lien a servi */
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const U=new URLSearchParams(location.search);if(U.has('moi')||U.has('test'))ecrire('jms-non',1);
+const U=new URLSearchParams(location.search);/* ?moi : cet appareil n'est plus compté ; ?moi=non : il l'est de nouveau. Changer le numéro de jms-visite-2 remet tous les visiteurs à zéro */
+const RECOMPTE=U.get('moi')==='non';try{localStorage.removeItem('jms-visite');if(RECOMPTE)localStorage.removeItem('jms-non')}catch(e){}if(!RECOMPTE&&(U.has('moi')||U.has('test')))ecrire('jms-non',1);
 const appareil=()=>{const a=navigator.userAgent;return(/iPhone/.test(a)?'iPhone':/iPad|Macintosh.*Mobile/.test(a)?'iPad':/Android/.test(a)?'Téléphone ou tablette Android':/Windows/.test(a)?'PC Windows':/Mac/.test(a)?'Mac':'Autre')+', '+(/Edg/.test(a)?'Edge':/Chrome|CriOS/.test(a)?'Chrome':/Firefox|FxiOS/.test(a)?'Firefox':/Safari/.test(a)?'Safari':'autre navigateur')};
 const quand=d=>new Date(d).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
 const heure=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),duree=s=>s<60?s+' s':(s/60|0)+' min'+(s%60?' '+String(s%60).padStart(2,'0'):''),pl=(n,m)=>n+' '+m+(n>1?'s':'');
@@ -206,14 +207,14 @@ const pays=()=>{const c=FZ.split('/').pop();return FZ.startsWith('Australia/')?'
 const langue=()=>{try{return new Intl.DisplayNames('fr',{type:'language'}).of(navigator.language)}catch(e){return navigator.language}};
 const source=()=>{if(!document.referrer)return'Lien ouvert directement (e-mail, message ou favori)';const h=new URL(document.referrer).hostname.replace(/^www\./,'');return/linkedin|lnkd/.test(h)?'LinkedIn':/google\./.test(h)?'Une recherche Google':/bing\./.test(h)?'Une recherche Bing':/malt\./.test(h)?'Malt':/github\.com/.test(h)?'GitHub':h};
 const depuis=d=>{const m=Math.round((Date.now()-d)/6e4);return m<60?'il y a '+m+' min':m<2880?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' jours'};
-let actif=!!CLE&&!navigator.webdriver&&!lire('jms-non'),qui=null,envoyes=0,sorti=0,reveil=0;const deja=new Set();
-const nomme=()=>qui.de||'Quelqu’un',garde=()=>ecrire('jms-visite',qui);
+let actif=!!CLE&&(!navigator.webdriver||RECOMPTE)&&!lire('jms-non'),qui=null,envoyes=0,sorti=0,reveil=0;const deja=new Set();
+const nomme=()=>qui.de||'Quelqu’un',garde=()=>ecrire('jms-visite-2',qui);
 const envoi=(sujet,o)=>{const f=new FormData();f.append('access_key',CLE);f.append('subject',sujet);f.append('from_name','Portfolio'+(qui&&qui.de?' · '+qui.de:''));for(const k in o)if(o[k])f.append(k,o[k]);return fetch('https://api.web3forms.com/submit',{method:'POST',body:f,headers:{Accept:'application/json'},keepalive:true})};
 const poste=(sujet,o)=>{if(!actif||envoyes>=15)return;envoyes++;envoi(sujet,o).catch(()=>{})};
 /* Une étape par ligne ; la flèche garde le texte lisible si le service met tout sur une ligne */
 const parcours=()=>qui.a.join('\n→ ');
 const fiche=()=>({'Qui':(qui.de?qui.de+' (nom du lien envoyé), ':'')+'visiteur '+qui.id+', '+(qui.n>1?'visite n° '+qui.n:'première visite'),'Lieu':pays()+', '+heure()+' là-bas','Appareil':appareil()+', en '+langue(),'Vient de':qui.r});
-const entree=()=>{if(!actif||qui)return;const m=Date.now(),v=lire('jms-visite')||{id:Math.random().toString(36).slice(2,6).toUpperCase(),n:0,d:0},neuve=m-v.d>18e5,avant=v.d,fait=(v.a||[]).slice(1).map(x=>x.slice(6));
+const entree=()=>{if(!actif||qui)return;const m=Date.now(),v=lire('jms-visite-2')||{id:Math.random().toString(36).slice(2,6).toUpperCase(),n:0,d:0},neuve=m-v.d>18e5,avant=v.d,fait=(v.a||[]).slice(1).map(x=>x.slice(6));
  const de=(U.get('de')||'').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40);if(de)v.de=de[0].toUpperCase()+de.slice(1);
  if(neuve||!v.a){v.n+=neuve?1:0;v.a=[heure()+' arrive sur le site'];v.w={};v.l=[];v.s=0;v.h=0;v.f=0;v.r=source()}v.d=m;qui=v;garde();
  if(neuve)poste(v.n>1?'🔁 '+nomme()+' revient, visite n° '+v.n:'👋 '+(v.de||'Une nouvelle personne')+' visite ton portfolio',{'En bref':v.n>1?nomme()+' revient sur ton portfolio. Sa dernière visite : '+depuis(avant)+', le '+quand(avant)+'.':nomme()+' ouvre ton portfolio pour la première fois.',...(v.n>1?{'Avant':fait.length?fait.join('\n→ '):'Avait seulement parcouru la page.'}:{}),...fiche()})};
@@ -231,6 +232,6 @@ addEventListener('pagehide',fin);document.addEventListener('visibilitychange',()
 const NOMS={github:'ton profil GitHub',linkedin:'LinkedIn',malt:'Malt'},sortie=e=>{const a=e.target.closest('a[data-g],a[data-l]');if(!a||e.type==='auxclick'&&e.button!==1)return;a.dataset.g?signal('github',P[a.dataset.g].t):signal('lien',NOMS[a.dataset.l])};
 document.addEventListener('click',sortie);document.addEventListener('auxclick',sortie);
 if(actif){setTimeout(()=>{if(document.visibilityState==='visible')entree();else document.addEventListener('visibilitychange',entree,{once:true})},2500);
- const pied=()=>{$('pied').innerHTML='<span>Jefferson Mawapanga Saku</span>'+(actif?'<details><summary>'+tr('Confidentialité')+'</summary><p>'+tr('Ce site mesure ses visites : temps passé, vidéos lues, liens ouverts, appareil, langue, fuseau horaire et adresse IP. Si le lien reçu porte un nom, ce nom est repris. Ces informations servent seulement à Jefferson Mawapanga Saku, pour suivre l’intérêt porté à ses projets. Elles passent par le service Web3Forms. ')+'<button id="non">'+tr('Ne pas me compter')+'</button></p></details>':'<span>'+tr('C’est noté.')+'</span>');if(actif)$('non').onclick=()=>{actif=false;try{localStorage.removeItem('jms-visite')}catch(e){}ecrire('jms-non',1);pied()}};
+ const pied=()=>{$('pied').innerHTML='<span>Jefferson Mawapanga Saku</span>'+(actif?'<details><summary>'+tr('Confidentialité')+'</summary><p>'+tr('Ce site mesure ses visites : temps passé, vidéos lues, liens ouverts, appareil, langue, fuseau horaire et adresse IP. Si le lien reçu porte un nom, ce nom est repris. Ces informations servent seulement à Jefferson Mawapanga Saku, pour suivre l’intérêt porté à ses projets. Elles passent par le service Web3Forms. ')+'<button id="non">'+tr('Ne pas me compter')+'</button></p></details>':'<span>'+tr('C’est noté.')+'</span>');if(actif)$('non').onclick=()=>{actif=false;try{localStorage.removeItem('jms-visite-2')}catch(e){}ecrire('jms-non',1);pied()}};
  pied();document.querySelector('.lg').addEventListener('click',pied)}
 }</script></body></html>
