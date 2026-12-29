@@ -55,15 +55,15 @@ nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
 .quoi{font-size:19px;color:var(--sub);margin:12px 0 0}#powerbi .gr,#phares .duo:first-child,#powerapps .duo:first-child{margin-top:36px}#phares .duo:nth-child(3){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}#phares .duo:nth-child(3) .vid{order:0}.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--jaune);color:var(--noir);margin-bottom:10px}.autres{padding-block:0}article{scroll-margin-top:90px}
 .choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.choix a{display:block;padding:20px 24px;border:2px solid var(--ink);border-radius:12px;color:var(--sub);text-decoration:none;font-size:17px}.choix b{display:block;font:800 24px/1.2 "Red Hat Display",sans-serif;color:var(--ink);margin-bottom:4px}.choix a:hover{background:var(--jaune);border-color:var(--jaune);color:var(--noir)}.choix a:hover b{color:var(--noir)}
 .plat{background:light-dark(#f1eee7,#26231d)}@media(max-width:600px){.yt{display:block;margin-left:0}.choix{grid-template-columns:minmax(0,1fr)}}
-.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px;margin-top:28px}.gr article{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.gr article:nth-child(-n+2){grid-column:span 3}.gr .vid{width:100%}.gr p{flex:1}
+.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px;margin-top:28px}.gr article{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.gr .vid{width:100%}.gr p{flex:1}
 .gr h3{font-size:21px;margin-top:18px;line-height:1.2}.gr p{margin:8px 0 16px}
-@media(max-width:900px){.duo,.duo+.duo,#phares .duo:nth-child(3){grid-template-columns:minmax(0,1fr)}.duo+.duo .vid{order:0}.gr article{grid-column:span 3}}@media(max-width:600px){.gr article,.gr article:nth-child(-n+2){grid-column:1/-1}}
+@media(max-width:900px){.duo,.duo+.duo,#phares .duo:nth-child(3){grid-template-columns:minmax(0,1fr)}.duo+.duo .vid{order:0}.gr article{grid-column:span 3}}@media(max-width:600px){.gr article{grid-column:1/-1}}
 </style>
 <section class="sec w" id="projets"><h2>Mes trois projets phares</h2><p class="quoi">Ceux à regarder en premier.</p>
 <div id="phares"></div>
 <p class="mini" style="margin-top:36px">Les données montrées sont anonymisées ou inventées.</p></section>
 <section class="sec w autres"><h2>Mes autres projets</h2>
-<div class="choix"><a href="#powerbi"><b>Power BI</b>5 autres rapports</a><a href="#powerapps"><b>Power Apps et Power Platform</b>1 autre application</a></div></section>
+<div class="choix"><a href="#powerbi"><b>Power BI</b>6 autres rapports</a><a href="#powerapps"><b>Power Apps et Power Platform</b>1 autre application</a></div></section>
 <section class="sec w" id="powerbi"><h2>Power BI</h2><p class="quoi">Des rapports pour comprendre les chiffres et décider.</p>
 <div class="gr" id="tab"></div>
 <p class="mini" style="margin-top:36px">Les données montrées sont anonymisées ou inventées.</p></section>
@@ -102,6 +102,7 @@ bat3d:{t:'Des bâtiments en 3D',d:'2:57',o:'Power BI',g:B+'powerbi-maintenance-3
 ticket:{t:'Suivi des demandes',o:'Power Apps et Power Platform',d:'1:05',g:A+'power-platform-ticketing-system',c:'Une application pour créer une demande, la confier à la bonne équipe et la suivre jusqu’à la fin. Plus rien ne se perd dans les e-mails.'},
 hub:{t:'Guide pour les techniciens',d:'0:47',g:A+'building-operations-hub',c:'Le technicien choisit le site, le bâtiment, puis l’appareil. Il trouve tout de suite la bonne procédure ou le bon contact.'},
 tour:{t:'Tour de contrôle des achats',o:'Power BI',d:'0:44',g:B+'powerbi-procurement-financial-control-tower',c:'On coche ses choix, et on voit tout de suite si l’année finit sous le budget. Quel fournisseur prendre, quel site aider, quoi faire d’un retard : le rapport compare et la 3D montre.'},
+nrj:{t:'Énergie 3D',d:'2:44',g:B+'powerbi-energy-3d-portfolio',c:'Combien d’énergie on consomme, à quelle heure, et où ça part ? Six pages reliées à une vue 3D, de la courbe de charge jusqu’aux actions qui font gagner le plus.'},
 ecart:{t:'Délais et écarts',d:'0:54',g:B+'powerbi-sla-gaps-portfolio',c:'Est-on arrivé à temps, et a-t-on réparé à temps ? Le rapport montre l’écart de chaque site, de chaque équipe et de chaque mois, puis les dossiers qui vont dépasser la limite.'},
 sla:{t:'Délais et pénalités',d:'0:55',g:B+'powerbi-sla-penalties-portfolio',c:'33 demandes ce matin, 6 techniciens : dans quel ordre les traiter ? Le rapport cherche l’ordre qui coûte le moins, place les équipes et donne le prix d’un délai plus court.'},
 p2:{t:'Achats et sous-traitance',d:'0:56',g:B+'powerbi-p2-consumables-financial-monitoring',c:'Payer cette facture, ou la bloquer ? Qui appeler avant la fin de l’année ? Quel contrat renégocier ? Chaque graphique mène à une décision.'},
@@ -113,6 +114,7 @@ const PE={
 "ticket": {"t": "Request tracking", "o": "Power Apps and Power Platform", "c": "An app to create a request, hand it to the right team and follow it to the end. Nothing gets lost in e-mails any more."},
 "hub": {"t": "Technician guide", "o": "", "c": "The technician picks the site, the building, then the unit. The right procedure or the right contact comes up straight away."},
 "tour": {"t": "Procurement control tower", "o": "Power BI", "c": "Tick your choices and see at once if the year ends under budget. Which supplier to take, which site to help, what to do about a delay: the report compares, and the 3D shows."},
+"nrj": {"t": "Energy 3D", "o": "", "d": "2:40", "c": "How much energy do we use, at what time, and where does it go? Six pages linked to a 3D view, from the load curve to the actions that save the most."},
 "ecart": {"t": "Deadlines and gaps", "o": "", "c": "Did we arrive on time, and did we fix it on time? The report shows the gap for each site, each team and each month, then the cases about to go past the limit."},
 "sla": {"t": "Deadlines and penalties", "o": "", "c": "33 requests this morning, 6 technicians: which order is best? The report finds the cheapest one, places the teams and gives the price of a shorter deadline."},
 "p2": {"t": "Purchasing and subcontracting", "o": "", "c": "Pay this invoice, or hold it? Who to call before the year ends? Which contract to renegotiate? Every chart leads to a decision."},
@@ -129,7 +131,7 @@ const TX={
 "Ceux à regarder en premier.": "The ones to watch first.",
 "Les données montrées sont anonymisées ou inventées.": "The data shown is anonymised or made up. The screens inside the videos are in French.",
 "Mes autres projets": "My other projects",
-"5 autres rapports": "5 more reports",
+"6 autres rapports": "6 more reports",
 "Power Apps et Power Platform": "Power Apps and Power Platform",
 "1 autre application": "1 more app",
 "Des rapports pour comprendre les chiffres et décider.": "Reports to understand the figures and decide.",
@@ -173,12 +175,12 @@ const $=i=>document.getElementById(i),doux=()=>matchMedia('(prefers-reduced-moti
 document.querySelectorAll('[data-l]').forEach(a=>a.href=LIENS[a.dataset.l]);
 let LG='fr';try{LG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jms-langue')||'fr'}catch(e){}if(LG!=='en')LG='fr';
 const tr=t=>LG==='en'&&TX[t]||t,p=k=>LG==='en'?{...P[k],...PE[k]}:P[k],film=k=>LG==='en'?`video/en/${k}.mp4?v=1`:`video/${k}.mp4?v=8`,affiche=k=>LG==='en'?`img/en/${k}.webp?v=1`:`img/${k}.webp?v=5`;
-const carte=(k,c)=>`<article id="${k}" class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="${affiche(k)}" ${P[k].y?'':`src="${film(k)}"`}></video><button class="jouer" aria-label="${tr('Lire la vidéo : ')}${p(k).t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${P[k].d}</small></button></div><div>${c&&P[k].o?`<span class="tag">${p(k).o}</span>`:''}<h3>${p(k).t}</h3><p>${p(k).c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">${tr('Voir le détail sur GitHub')}</a>${P[k].y?`<a class="yt" href="https://www.youtube.com/watch?v=${P[k].y}" target="_blank" rel="noopener">${tr('Ouvrir sur YouTube')}</a>`:''}</div></article>`;
+const carte=(k,c)=>`<article id="${k}" class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="${affiche(k)}" ${P[k].y?'':`src="${film(k)}"`}></video><button class="jouer" aria-label="${tr('Lire la vidéo : ')}${p(k).t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${p(k).d}</small></button></div><div>${c&&P[k].o?`<span class="tag">${p(k).o}</span>`:''}<h3>${p(k).t}</h3><p>${p(k).c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">${tr('Voir le détail sur GitHub')}</a>${P[k].y?`<a class="yt" href="https://www.youtube.com/watch?v=${P[k].y}" target="_blank" rel="noopener">${tr('Ouvrir sur YouTube')}</a>`:''}</div></article>`;
 /* textes fixes : on garde le français d'origine de chaque morceau pour pouvoir revenir en arrière */
 const FIXES=[],desc=document.querySelector('meta[name=description]'),D0=desc.content,B0=$('boucle').getAttribute('aria-label');
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)?2:1);for(let n;n=w.nextNode();){const t=n.data.trim();if(TX[t])FIXES.push([n,n.data,t])}}
 let VS=[];
-const dessine=()=>{$('phares').innerHTML=['bat3d','tour','ticket'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['ecart','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');$('apps').innerHTML=carte('hub','duo');
+const dessine=()=>{$('phares').innerHTML=['bat3d','tour','ticket'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['nrj','ecart','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');$('apps').innerHTML=carte('hub','duo');
 VS=[...document.querySelectorAll('video[data-v]')];VS.forEach(v=>{v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('play',()=>{VS.forEach(o=>o!==v&&o.pause());document.querySelectorAll('.vid iframe').forEach(f=>{f.parentElement.classList.remove('lance');f.remove()});signal('video',P[v.dataset.v].t)})})};
 const langueDe=()=>{document.documentElement.lang=LG;FIXES.forEach(([n,d,t])=>{n.data=LG==='en'?d.replace(t,TX[t]):d});desc.content=tr(D0);$('boucle').setAttribute('aria-label',tr(B0));document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===LG));dessine()};
 /* le changement garde la place dans la page et, si une vidéo tourne, la reprend au même moment dans l'autre langue */
