@@ -195,7 +195,7 @@ if(doux()){$('boucle').removeAttribute('autoplay');$('boucle').pause()}
    ?moi  : cet appareil n'est plus compté (à ouvrir une fois sur tes propres appareils)
    ?de=eiffage : le nom écrit ici est repris dans l'e-mail, pour savoir quel lien a servi */
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const U=new URLSearchParams(location.search);if(U.has('moi'))ecrire('jms-non',1);
+const U=new URLSearchParams(location.search);if(U.has('moi')||U.has('test'))ecrire('jms-non',1);
 const appareil=()=>{const a=navigator.userAgent;return(/iPhone/.test(a)?'iPhone':/iPad|Macintosh.*Mobile/.test(a)?'iPad':/Android/.test(a)?'Téléphone ou tablette Android':/Windows/.test(a)?'PC Windows':/Mac/.test(a)?'Mac':'Autre')+', '+(/Edg/.test(a)?'Edge':/Chrome|CriOS/.test(a)?'Chrome':/Firefox|FxiOS/.test(a)?'Firefox':/Safari/.test(a)?'Safari':'autre navigateur')};
 const quand=d=>new Date(d).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
 const heure=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),duree=s=>s<60?s+' s':(s/60|0)+' min'+(s%60?' '+String(s%60).padStart(2,'0'):''),pl=(n,m)=>n+' '+m+(n>1?'s':'');
@@ -229,12 +229,7 @@ const fin=()=>{if(!actif||!qui||qui.f)return;bas();vues();if(qui.s<10&&!qui.l.le
 addEventListener('pagehide',fin);document.addEventListener('visibilitychange',()=>{clearTimeout(reveil);if(document.visibilityState==='hidden'){if(matchMedia('(pointer:coarse)').matches&&Date.now()-sorti>4000)fin();else reveil=setTimeout(fin,6e4)}});
 const NOMS={github:'ton profil GitHub',linkedin:'LinkedIn',malt:'Malt'},sortie=e=>{const a=e.target.closest('a[data-g],a[data-l]');if(!a||e.type==='auxclick'&&e.button!==1)return;a.dataset.g?signal('github',P[a.dataset.g].t):signal('lien',NOMS[a.dataset.l])};
 document.addEventListener('click',sortie);document.addEventListener('auxclick',sortie);
-/* ?test : remet cet appareil dans le comptage, envoie un message tout de suite et affiche la réponse du service */
-if(U.has('test')&&CLE){try{localStorage.removeItem('jms-non');localStorage.removeItem('jms-visite')}catch(e){}
- const z=document.createElement('p');z.style.cssText='margin:0;padding:16px;background:#1a1814;color:#fff;max-width:none;font-weight:700;text-align:center';z.setAttribute('role','status');z.textContent='Essai en cours…';document.body.prepend(z);
- const h=heure();qui={id:'TEST',n:1,de:'Essai',r:source(),s:140,h:100,w:{[P.ticket.t]:100,[P.sla.t]:60},l:[P.sla.t+' (GitHub)'],a:[h+' arrive sur le site',h+' lance la vidéo « '+P.ticket.t+' »',h+' lance la vidéo « '+P.sla.t+' »',h+' ouvre « '+P.sla.t+' » sur GitHub']};
- const[sj,o]=resume();qui=null;actif=false;envoi(sj+' (exemple)',{...o,'Essai':'Ceci est un exemple : la visite est inventée, ton appareil est le vrai.'}).then(async q=>{const t=await q.text();let m=t;try{const j=JSON.parse(t);m=j.message||j.body?.message||t}catch(e){}z.textContent=q.ok?'Message envoyé. Regarde ta boîte et les indésirables. ('+m.slice(0,160)+')':'Refusé par le service, code '+q.status+' : '+m.slice(0,220)}).catch(e=>{z.textContent='Pas de réponse du service : '+e.message+'. Un bloqueur de publicité peut en être la cause.'})}
-else if(actif){setTimeout(()=>{if(document.visibilityState==='visible')entree();else document.addEventListener('visibilitychange',entree,{once:true})},2500);
+if(actif){setTimeout(()=>{if(document.visibilityState==='visible')entree();else document.addEventListener('visibilitychange',entree,{once:true})},2500);
  const pied=()=>{$('pied').innerHTML='Jefferson Mawapanga Saku'+(actif?tr(' · Je suis prévenu des visites, du temps passé, des vidéos lues et des liens ouverts, avec l’appareil, la langue, le fuseau horaire et l’adresse IP. Si je vous ai envoyé un lien personnel, son nom est repris. ')+'<button id="non">'+tr('Ne pas me compter')+'</button>':' · '+tr('C’est noté.'));if(actif)$('non').onclick=()=>{actif=false;try{localStorage.removeItem('jms-visite')}catch(e){}ecrire('jms-non',1);pied()}};
  pied();document.querySelector('.lg').addEventListener('click',pied)}
 }</script></body></html>
