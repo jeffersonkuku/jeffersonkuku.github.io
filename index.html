@@ -23,14 +23,15 @@ p{margin:0;max-width:62ch;text-wrap:pretty}img,video{display:block;width:100%;he
 .haut{background:var(--jaune);color:var(--noir);--ink:#1a1814;--bg:#ffc61a;--bleu:#1a1814}
 nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding-block:18px}nav a{color:inherit;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:5px}
 nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
+.lg{display:inline-flex;border:2px solid var(--noir);border-radius:99px;overflow:hidden}.lg button{border:0;background:none;color:var(--noir);font:700 15px "Red Hat Text",sans-serif;min-width:48px;min-height:40px;padding:0 13px;cursor:pointer}.lg button:hover{text-decoration:underline;text-underline-offset:4px}.lg button[aria-pressed=true]{background:var(--noir);color:var(--jaune);text-decoration:none}.lg button:focus-visible{outline-offset:-5px;outline-color:currentColor}
 .une{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(16px,3vw,40px) 0 clamp(36px,6vw,76px) max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px))}
 .une h1{font-size:clamp(34px,4.1vw,52px)}.une p{margin:20px 0 28px;font-size:19px}
 .une figure{margin:0;border-radius:14px 0 0 14px;overflow:hidden;background:#33421f}.une video{aspect-ratio:16/10;object-fit:cover;transform:scale(1.02)}
 .une .p{color:#ffc61a}
-@media(max-width:600px){nav{padding-block:12px 0}nav b{width:100%}}@media(max-width:860px){.une{grid-template-columns:minmax(0,1fr);padding-right:0}.une>div{padding-right:16px}}
+@media(max-width:600px){nav{padding-block:12px 0;column-gap:20px}nav b{width:calc(100% - 128px);margin:0}.lg{order:0}nav a{order:1}}@media(max-width:860px){.une{grid-template-columns:minmax(0,1fr);padding-right:0}.une>div{padding-right:16px}}
 </style>
 <header class="haut">
-<nav class="w"><b>Jefferson Mawapanga Saku</b><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+<nav class="w"><b>Jefferson Mawapanga Saku</b><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><div class="lg" role="group" aria-label="Langue / Language"><button type="button" data-lg="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-lg="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></nav>
 <div class="une"><div><h1>Je rends simples les outils compliqués.</h1>
 <p>Applications, automatisations et tableaux de bord Power BI. Chacun doit trouver la bonne information en quelques clics.</p>
 <div class="r"><a class="b p" href="#projets">Voir les projets</a><a class="b" data-l="github" target="_blank" rel="noopener">Mon GitHub</a></div></div>
@@ -106,17 +107,89 @@ sla:{t:'Délais et pénalités',d:'0:55',g:B+'powerbi-sla-penalties-portfolio',c
 p2:{t:'Achats et sous-traitance',d:'0:56',g:B+'powerbi-p2-consumables-financial-monitoring',c:'Payer cette facture, ou la bloquer ? Qui appeler avant la fin de l’année ? Quel contrat renégocier ? Chaque graphique mène à une décision.'},
 fin:{t:'Pilotage financier',d:'0:45',g:B+'powerbi-financial-pilotage-portfolio',c:'On ouvre les cases pour trouver d’où vient l’écart. Puis on glisse les paiements d’une semaine à l’autre pour garder assez d’argent en banque.'},
 bud:{t:'Budget des consommables',d:'0:46',g:B+'powerbi-procurement-budget-portfolio',c:'Le budget est un réservoir : on voit le jour où il sera vide. On ferme les robinets un par un, jusqu’à tenir l’année.'}};
+/* ---- Version anglaise : projets, puis textes de la page (français : anglais). La vidéo anglaise est video/en/<nom>.mp4 et son image img/en/<nom>.webp ---- */
+const PE={
+"bat3d": {"t": "Buildings in 3D", "o": "Power BI", "c": "A Power BI maintenance report you can walk through in 3D. Step into a building, click on a unit, and see what stops if it breaks down."},
+"ticket": {"t": "Request tracking", "o": "Power Apps and Power Platform", "c": "An app to create a request, hand it to the right team and follow it to the end. Nothing gets lost in e-mails any more."},
+"hub": {"t": "Technician guide", "o": "", "c": "The technician picks the site, the building, then the unit. The right procedure or the right contact comes up straight away."},
+"tour": {"t": "Procurement control tower", "o": "Power BI", "c": "Tick your choices and see at once if the year ends under budget. Which supplier to take, which site to help, what to do about a delay: the report compares, and the 3D shows."},
+"ecart": {"t": "Deadlines and gaps", "o": "", "c": "Did we arrive on time, and did we fix it on time? The report shows the gap for each site, each team and each month, then the cases about to go past the limit."},
+"sla": {"t": "Deadlines and penalties", "o": "", "c": "33 requests this morning, 6 technicians: which order is best? The report finds the cheapest one, places the teams and gives the price of a shorter deadline."},
+"p2": {"t": "Purchasing and subcontracting", "o": "", "c": "Pay this invoice, or hold it? Who to call before the year ends? Which contract to renegotiate? Every chart leads to a decision."},
+"fin": {"t": "Financial tracking", "o": "", "c": "Open the boxes to find where the gap comes from. Then slide payments from one week to another to keep enough money in the bank."},
+"bud": {"t": "Consumables budget", "o": "", "c": "The budget is a tank: you see the day it runs dry. Close the taps one by one, until it lasts the year."}};
+const TX={
+"Projets": "Projects",
+"Parcours": "Background",
+"Je rends simples les outils compliqués.": "I make complicated tools simple.",
+"Applications, automatisations et tableaux de bord Power BI. Chacun doit trouver la bonne information en quelques clics.": "Apps, automations and Power BI dashboards. Everyone should find the right information in a few clicks.",
+"Voir les projets": "See the projects",
+"Mon GitHub": "My GitHub",
+"Mes trois projets phares": "My three main projects",
+"Ceux à regarder en premier.": "The ones to watch first.",
+"Les données montrées sont anonymisées ou inventées.": "The data shown is anonymised or made up. The screens inside the videos are in French.",
+"Mes autres projets": "My other projects",
+"5 autres rapports": "5 more reports",
+"Power Apps et Power Platform": "Power Apps and Power Platform",
+"1 autre application": "1 more app",
+"Des rapports pour comprendre les chiffres et décider.": "Reports to understand the figures and decide.",
+"Une application pour travailler sans se perdre.": "An app to work without getting lost.",
+"Je pars toujours de la personne qui va s’en servir": "I always start with the person who will use it",
+"Comprendre": "Understand",
+"Ce que la personne doit réussir à faire.": "What the person needs to get done.",
+"Simplifier": "Simplify",
+"Un écran clair, sans connaître les fichiers derrière.": "A clear screen, with no need to know the files behind it.",
+"Automatiser": "Automate",
+"Les relances et les copies se font toutes seules.": "Reminders and copies happen by themselves.",
+"Mesurer": "Measure",
+"On voit où ça bloque, et on corrige.": "We see what gets stuck, and we fix it.",
+"Mon parcours": "My background",
+"2026, en Australie": "2026, in Australia",
+"Une année pour l’anglais": "A year for English",
+"Séjour linguistique. Retour en France en février 2027.": "Language stay. Back in France in February 2027.",
+"Juin à septembre 2026": "June to September 2026",
+"Indépendant Power Platform et analyse métier": "Freelance Power Platform and business analysis",
+"Comprendre le besoin, puis construire l’application et les automatisations qui vont avec.": "Understand the need, then build the app and the automations that go with it.",
+"Avant": "Before",
+"Ingénieur méthodes, outils et Power Platform": "Methods, tools and Power Platform engineer",
+"Partir des données de maintenance pour réduire les pannes, mieux prévoir les visites et prévenir les bonnes personnes plus tôt.": "Use maintenance data to cut breakdowns, plan visits better and warn the right people sooner.",
+"Un projet à simplifier ?": "Something to simplify?",
+"Écrivez-moi sur LinkedIn ou sur Malt.": "Write to me on LinkedIn or Malt.",
+"Données": "Data",
+"Power BI, Power Query, DAX, modèle de données": "Power BI, Power Query, DAX, data modelling",
+"Terrain": "Field",
+"Maintenance de bâtiments, achats, suivi des délais": "Building maintenance, procurement, deadline tracking",
+"Voir le détail sur GitHub": "See the details on GitHub",
+"Ouvrir sur YouTube": "Open on YouTube",
+"Lire la vidéo : ": "Play the video: ",
+"Aperçu de plusieurs projets : applications et tableaux de bord": "Preview of several projects: apps and dashboards",
+" · Je suis prévenu des visites, du temps passé, des vidéos lues et des liens ouverts, avec l’appareil, la langue, le fuseau horaire et l’adresse IP. Si je vous ai envoyé un lien personnel, son nom est repris. ": " · I am told about visits, time spent, videos played and links opened, with the device, language, time zone and IP address. If I sent you a personal link, its name is included. ",
+"Ne pas me compter": "Do not count me",
+"C’est noté.": "Noted.",
+"Portfolio de Jefferson Mawapanga Saku : applications Power Apps, automatisations et tableaux de bord Power BI, chacun présenté en une courte vidéo.": "Portfolio of Jefferson Mawapanga Saku: Power Apps, automations and Power BI dashboards, each shown in a short video."
+};
 const $=i=>document.getElementById(i),doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-l]').forEach(a=>a.href=LIENS[a.dataset.l]);
-const carte=(k,c)=>`<article id="${k}" class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="img/${k}.webp?v=5" ${P[k].y?'':`src="video/${k}.mp4?v=8"`}></video><button class="jouer" aria-label="Lire la vidéo : ${P[k].t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${P[k].d}</small></button></div><div>${c&&P[k].o?`<span class="tag">${P[k].o}</span>`:''}<h3>${P[k].t}</h3><p>${P[k].c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">Voir le détail sur GitHub</a>${P[k].y?`<a class="yt" href="https://www.youtube.com/watch?v=${P[k].y}" target="_blank" rel="noopener">Ouvrir sur YouTube</a>`:''}</div></article>`;
-$('phares').innerHTML=['bat3d','tour','ticket'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['ecart','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');$('apps').innerHTML=carte('hub','duo');
+let LG='fr';try{LG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jms-langue')||'fr'}catch(e){}if(LG!=='en')LG='fr';
+const tr=t=>LG==='en'&&TX[t]||t,p=k=>LG==='en'?{...P[k],...PE[k]}:P[k],film=k=>LG==='en'?`video/en/${k}.mp4?v=1`:`video/${k}.mp4?v=8`,affiche=k=>LG==='en'?`img/en/${k}.webp?v=1`:`img/${k}.webp?v=5`;
+const carte=(k,c)=>`<article id="${k}" class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="${affiche(k)}" ${P[k].y?'':`src="${film(k)}"`}></video><button class="jouer" aria-label="${tr('Lire la vidéo : ')}${p(k).t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${P[k].d}</small></button></div><div>${c&&P[k].o?`<span class="tag">${p(k).o}</span>`:''}<h3>${p(k).t}</h3><p>${p(k).c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">${tr('Voir le détail sur GitHub')}</a>${P[k].y?`<a class="yt" href="https://www.youtube.com/watch?v=${P[k].y}" target="_blank" rel="noopener">${tr('Ouvrir sur YouTube')}</a>`:''}</div></article>`;
+/* textes fixes : on garde le français d'origine de chaque morceau pour pouvoir revenir en arrière */
+const FIXES=[],desc=document.querySelector('meta[name=description]'),D0=desc.content,B0=$('boucle').getAttribute('aria-label');
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)?2:1);for(let n;n=w.nextNode();){const t=n.data.trim();if(TX[t])FIXES.push([n,n.data,t])}}
+let VS=[];
+const dessine=()=>{$('phares').innerHTML=['bat3d','tour','ticket'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['ecart','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');$('apps').innerHTML=carte('hub','duo');
+VS=[...document.querySelectorAll('video[data-v]')];VS.forEach(v=>{v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('play',()=>{VS.forEach(o=>o!==v&&o.pause());document.querySelectorAll('.vid iframe').forEach(f=>{f.parentElement.classList.remove('lance');f.remove()});signal('video',P[v.dataset.v].t)})})};
+const langueDe=()=>{document.documentElement.lang=LG;FIXES.forEach(([n,d,t])=>{n.data=LG==='en'?d.replace(t,TX[t]):d});desc.content=tr(D0);$('boucle').setAttribute('aria-label',tr(B0));document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===LG));dessine()};
+/* le changement garde la place dans la page et, si une vidéo tourne, la reprend au même moment dans l'autre langue */
+document.querySelector('.lg').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b||b.dataset.lg===LG)return;vues();const a=VS.find(v=>v.currentTime>0&&!v.ended),m=a&&{k:a.dataset.v,t:a.currentTime,j:!a.paused};LG=b.dataset.lg;try{localStorage.setItem('jms-langue',LG)}catch(x){}
+ const u=new URL(location);if(u.searchParams.has('lang')){u.searchParams.set('lang',LG);history.replaceState(null,'',u)}
+ VS.forEach(v=>{v.pause();v.removeAttribute('src');v.load()});langueDe();if(m){const v=VS.find(x=>x.dataset.v===m.k);v.parentElement.classList.add('lance');v.controls=true;v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(m.t,v.duration-.2)},{once:true});v.preload='auto';if(m.j)v.play().catch(()=>{});else v.load()}});
+langueDe();
 /* un lien comme #bat3d mène droit à la bonne vidéo */
 const va=()=>{const k=location.hash.slice(1);if(P[k])$(k).scrollIntoView({block:'center'})};va();addEventListener('load',va);addEventListener('hashchange',va);
 /* ---- Vidéos ---- */
-const VS=[...document.querySelectorAll('video[data-v]')];
-document.addEventListener('click',e=>{const b=e.target.closest('.jouer');if(b){const v=b.previousElementSibling,k=v.dataset.v,y=P[k].y;b.parentElement.classList.add('lance');if(y){VS.forEach(o=>o.pause());const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&rel=0&playsinline=1';f.title=P[k].t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.parentElement.append(f);signal('video',P[k].t);return}v.controls=true;v.play().catch(()=>{});v.focus({preventScroll:true})}});
-VS.forEach(v=>v.addEventListener('play',()=>{VS.forEach(o=>o!==v&&o.pause());document.querySelectorAll('.vid iframe').forEach(f=>{f.parentElement.classList.remove('lance');f.remove()});signal('video',P[v.dataset.v].t)}));
-document.querySelectorAll('video').forEach(v=>v.addEventListener('contextmenu',e=>e.preventDefault()));
+document.addEventListener('click',e=>{const b=e.target.closest('.jouer');if(b){const v=b.previousElementSibling,k=v.dataset.v,y=P[k].y;b.parentElement.classList.add('lance');if(y){VS.forEach(o=>o.pause());const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&rel=0&playsinline=1';f.title=p(k).t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.parentElement.append(f);signal('video',P[k].t);return}v.controls=true;v.play().catch(()=>{});v.focus({preventScroll:true})}});
+$('boucle').addEventListener('contextmenu',e=>e.preventDefault());
 if(doux()){$('boucle').removeAttribute('autoplay');$('boucle').pause()}
 /* ---- E-mails : visite, vidéo, clic vers GitHub ----
    ?moi  : cet appareil n'est plus compté (à ouvrir une fois sur tes propres appareils)
@@ -162,6 +235,6 @@ if(U.has('test')&&CLE){try{localStorage.removeItem('jms-non');localStorage.remov
  const h=heure();qui={id:'TEST',n:1,de:'Essai',r:source(),s:140,h:100,w:{[P.ticket.t]:100,[P.sla.t]:60},l:[P.sla.t+' (GitHub)'],a:[h+' arrive sur le site',h+' lance la vidéo « '+P.ticket.t+' »',h+' lance la vidéo « '+P.sla.t+' »',h+' ouvre « '+P.sla.t+' » sur GitHub']};
  const[sj,o]=resume();qui=null;actif=false;envoi(sj+' (exemple)',{...o,'Essai':'Ceci est un exemple : la visite est inventée, ton appareil est le vrai.'}).then(async q=>{const t=await q.text();let m=t;try{const j=JSON.parse(t);m=j.message||j.body?.message||t}catch(e){}z.textContent=q.ok?'Message envoyé. Regarde ta boîte et les indésirables. ('+m.slice(0,160)+')':'Refusé par le service, code '+q.status+' : '+m.slice(0,220)}).catch(e=>{z.textContent='Pas de réponse du service : '+e.message+'. Un bloqueur de publicité peut en être la cause.'})}
 else if(actif){setTimeout(()=>{if(document.visibilityState==='visible')entree();else document.addEventListener('visibilitychange',entree,{once:true})},2500);
- $('pied').insertAdjacentHTML('beforeend',' · Je suis prévenu des visites, du temps passé, des vidéos lues et des liens ouverts, avec l’appareil, la langue, le fuseau horaire et l’adresse IP. Si je vous ai envoyé un lien personnel, son nom est repris. <button id="non">Ne pas me compter</button>');
- $('non').onclick=()=>{actif=false;try{localStorage.removeItem('jms-visite')}catch(e){}ecrire('jms-non',1);$('non').outerHTML='C’est noté.'}}
+ const pied=()=>{$('pied').innerHTML='Jefferson Mawapanga Saku'+(actif?tr(' · Je suis prévenu des visites, du temps passé, des vidéos lues et des liens ouverts, avec l’appareil, la langue, le fuseau horaire et l’adresse IP. Si je vous ai envoyé un lien personnel, son nom est repris. ')+'<button id="non">'+tr('Ne pas me compter')+'</button>':' · '+tr('C’est noté.'));if(actif)$('non').onclick=()=>{actif=false;try{localStorage.removeItem('jms-visite')}catch(e){}ecrire('jms-non',1);pied()}};
+ pied();document.querySelector('.lg').addEventListener('click',pied)}
 }</script></body></html>
