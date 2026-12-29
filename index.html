@@ -95,7 +95,7 @@ nav b{font:800 19px "Red Hat Display",sans-serif;margin-right:auto}
 /* ---- Réglages ---- */
 const CLE='32c8ded8-9cd4-45a8-b327-ced26630ac00';   /* clé Web3Forms : les e-mails partent dès qu'elle est remplie */
 const G='https://github.com/jeffersonkuku/',A=G+'jefferson-Mawapanga-Saku/tree/main/projects/',B=G+'powerbi-portfolio-projects/tree/main/';
-const LIENS={github:G.slice(0,-1),linkedin:'https://www.linkedin.com/in/jefferson-mawapanga-saku-604b72191/',malt:'https://www.malt.com/profile/jeffersonmawapanga'};
+const LIENS={github:G.slice(0,-1),linkedin:'https://www.linkedin.com/in/jefferson-mawapanga-saku-604b72191/',malt:'https://www.malt.com/profile/jeffersonmawapanga'},GEN=G+'jeffersonkuku/blob/main/README.en.md';
 /* ---- Projets : t titre, d durée, c deux phrases, g lien GitHub ; la vidéo est video/<nom>.mp4 (ou YouTube si y est rempli) et l'image img/<nom>.webp ---- */
 const P={
 bat3d:{t:'Des bâtiments en 3D',d:'2:57',o:'Power BI',g:B+'powerbi-maintenance-3d-portfolio',c:'Un rapport Power BI de maintenance où l’on se promène en 3D. On entre dans un bâtiment, on clique sur un appareil, et on voit ce qui s’arrête s’il tombe en panne.'},
@@ -172,21 +172,22 @@ const TX={
 "Portfolio de Jefferson Mawapanga Saku : applications Power Apps, automatisations et tableaux de bord Power BI, chacun présenté en une courte vidéo.": "Portfolio of Jefferson Mawapanga Saku: Power Apps, automations and Power BI dashboards, each shown in a short video."
 };
 const $=i=>document.getElementById(i),doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('[data-l]').forEach(a=>a.href=LIENS[a.dataset.l]);
 let LG='fr';try{LG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jms-langue')||'fr'}catch(e){}if(LG!=='en')LG='fr';
 const tr=t=>LG==='en'&&TX[t]||t,p=k=>LG==='en'?{...P[k],...PE[k]}:P[k],film=k=>LG==='en'?`video/en/${k}.mp4?v=1`:`video/${k}.mp4?v=8`,affiche=k=>LG==='en'?`img/en/${k}.webp?v=1`:`img/${k}.webp?v=5`;
-const carte=(k,c)=>`<article id="${k}" class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="${affiche(k)}" ${P[k].y?'':`src="${film(k)}"`}></video><button class="jouer" aria-label="${tr('Lire la vidéo : ')}${p(k).t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${p(k).d}</small></button></div><div>${c&&P[k].o?`<span class="tag">${p(k).o}</span>`:''}<h3>${p(k).t}</h3><p>${p(k).c}</p><a class="b" data-g="${k}" href="${P[k].g}" target="_blank" rel="noopener">${tr('Voir le détail sur GitHub')}</a>${P[k].y?`<a class="yt" href="https://www.youtube.com/watch?v=${P[k].y}" target="_blank" rel="noopener">${tr('Ouvrir sur YouTube')}</a>`:''}</div></article>`;
+/* en anglais, chaque lien GitHub mène à la page anglaise du projet */
+const depot=k=>LG==='en'?P[k].g.replace('/tree/','/blob/')+'/README.en.md':P[k].g;
+const carte=(k,c)=>`<article id="${k}" class="${c}"><div class="vid"><video data-v="${k}" playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="${affiche(k)}" ${P[k].y?'':`src="${film(k)}"`}></video><button class="jouer" aria-label="${tr('Lire la vidéo : ')}${p(k).t}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><small>${p(k).d}</small></button></div><div>${c&&P[k].o?`<span class="tag">${p(k).o}</span>`:''}<h3>${p(k).t}</h3><p>${p(k).c}</p><a class="b" data-g="${k}" href="${depot(k)}" target="_blank" rel="noopener">${tr('Voir le détail sur GitHub')}</a>${P[k].y?`<a class="yt" href="https://www.youtube.com/watch?v=${P[k].y}" target="_blank" rel="noopener">${tr('Ouvrir sur YouTube')}</a>`:''}</div></article>`;
 /* textes fixes : on garde le français d'origine de chaque morceau pour pouvoir revenir en arrière */
 const FIXES=[],desc=document.querySelector('meta[name=description]'),D0=desc.content,B0=$('boucle').getAttribute('aria-label');
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)?2:1);for(let n;n=w.nextNode();){const t=n.data.trim();if(TX[t])FIXES.push([n,n.data,t])}}
 let VS=[];
 const dessine=()=>{$('phares').innerHTML=['bat3d','tour','ticket'].map(k=>carte(k,'duo')).join('');$('tab').innerHTML=['nrj','ecart','sla','p2','fin','bud'].map(k=>carte(k,'')).join('');$('apps').innerHTML=carte('hub','duo');
 VS=[...document.querySelectorAll('video[data-v]')];VS.forEach(v=>{v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('play',()=>{VS.forEach(o=>o!==v&&o.pause());document.querySelectorAll('.vid iframe').forEach(f=>{f.parentElement.classList.remove('lance');f.remove()});signal('video',P[v.dataset.v].t)})})};
-const langueDe=()=>{document.documentElement.lang=LG;FIXES.forEach(([n,d,t])=>{n.data=LG==='en'?d.replace(t,TX[t]):d});desc.content=tr(D0);$('boucle').setAttribute('aria-label',tr(B0));document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===LG));dessine()};
+const langueDe=()=>{document.documentElement.lang=LG;FIXES.forEach(([n,d,t])=>{n.data=LG==='en'?d.replace(t,TX[t]):d});desc.content=tr(D0);document.querySelectorAll('[data-l]').forEach(a=>a.href=a.dataset.l==='github'&&LG==='en'?GEN:LIENS[a.dataset.l]);$('boucle').setAttribute('aria-label',tr(B0));document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===LG));dessine()};
 /* le changement garde la place dans la page et, si une vidéo tourne, la reprend au même moment dans l'autre langue */
 document.querySelector('.lg').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b||b.dataset.lg===LG)return;vues();const a=VS.find(v=>v.currentTime>0&&!v.ended),m=a&&{k:a.dataset.v,t:a.currentTime,j:!a.paused};LG=b.dataset.lg;try{localStorage.setItem('jms-langue',LG)}catch(x){}
  const u=new URL(location);if(u.searchParams.has('lang')){u.searchParams.set('lang',LG);history.replaceState(null,'',u)}
- VS.forEach(v=>{v.pause();v.removeAttribute('src');v.load()});langueDe();if(m){const v=VS.find(x=>x.dataset.v===m.k);v.parentElement.classList.add('lance');v.controls=true;v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(m.t,v.duration-.2)},{once:true});v.preload='auto';if(m.j)v.play().catch(()=>{});else v.load()}});
+ VS.forEach(v=>{v.pause();v.removeAttribute('src');v.load()});langueDe();if(m){const v=VS.find(x=>x.dataset.v===m.k);v.parentElement.classList.add('lance');v.controls=true;v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(m.t,v.duration-.2)},{once:true});v.preload='auto';if(m.j)v.play().catch(()=>{});else v.load()}if(LG==='en')anglais()});
 langueDe();
 /* un lien comme #bat3d mène droit à la bonne vidéo */
 const va=()=>{const k=location.hash.slice(1);if(P[k])$(k).scrollIntoView({block:'center'})};va();addEventListener('load',va);addEventListener('hashchange',va);
@@ -215,7 +216,7 @@ const envoi=(sujet,o)=>{const f=new FormData();f.append('access_key',CLE);f.appe
 const poste=(sujet,o)=>{if(!actif||envoyes>=15)return;envoyes++;envoi(sujet,o).catch(()=>{})};
 /* Une étape par ligne ; la flèche garde le texte lisible si le service met tout sur une ligne */
 const parcours=()=>qui.a.join('\n→ ');
-const fiche=()=>({'Qui':(qui.de?qui.de+' (nom du lien envoyé), ':'')+'visiteur '+qui.id+', '+(qui.n>1?'visite n° '+qui.n:'première visite'),'Lieu':pays()+', '+heure()+' là-bas','Appareil':appareil()+', en '+langue(),'Vient de':qui.r});
+const fiche=()=>({'Qui':(qui.de?qui.de+' (nom du lien envoyé), ':'')+'visiteur '+qui.id+', '+(qui.n>1?'visite n° '+qui.n:'première visite'),'Lieu':pays()+', '+heure()+' là-bas','Appareil':appareil()+', en '+langue(),'Lit le site en':LG==='en'?'Anglais 🇬🇧':'Français 🇫🇷','Vient de':qui.r});
 const entree=()=>{if(!actif||qui)return;const m=Date.now(),v=lire('jms-visite-2')||{id:Math.random().toString(36).slice(2,6).toUpperCase(),n:0,d:0},neuve=m-v.d>18e5,avant=v.d,fait=(v.a||[]).slice(1).map(x=>x.slice(6));
  const de=(U.get('de')||'').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40);if(de)v.de=de[0].toUpperCase()+de.slice(1);
  if(neuve||!v.a){v.n+=neuve?1:0;v.a=[heure()+' arrive sur le site'];v.w={};v.l=[];v.s=0;v.h=0;v.f=0;v.r=source()}v.d=m;qui=v;garde();
@@ -223,6 +224,9 @@ const entree=()=>{if(!actif||qui)return;const m=Date.now(),v=lire('jms-visite-2'
 function signal(type,nom){if(!actif)return;entree();if(type!=='video')sorti=Date.now();const k=type+nom;if(deja.has(k))return;deja.add(k);
  qui.a.push(heure()+({video:' lance la vidéo « '+nom+' »',github:' ouvre « '+nom+' » sur GitHub',lien:' ouvre '+nom}[type]));if(type==='video')qui.w[nom]=qui.w[nom]||0;else qui.l.push(type==='github'?nom+' (GitHub)':nom);qui.d=Date.now();garde();
  poste({video:'▶️ '+nomme()+' regarde « '+nom+' »',github:'↗️ '+nomme()+' va voir « '+nom+' » sur GitHub',lien:'↗️ '+nomme()+' ouvre '+nom}[type],{'En bref':{video:nomme()+' regarde la vidéo « '+nom+' ».',github:nomme()+' veut en savoir plus : le projet « '+nom+' » est ouvert sur GitHub.',lien:nomme()+' ouvre '+nom+' depuis ton portfolio.'}[type],'Son parcours':parcours(),...fiche()})}
+/* Quelqu'un passe la page en anglais : un e-mail par visite */
+function anglais(){if(!actif)return;entree();if(deja.has('anglais'))return;deja.add('anglais');qui.a.push(heure()+' passe le site en anglais');qui.d=Date.now();garde();
+ poste('🇬🇧 '+nomme()+' lit ton portfolio en anglais',{'En bref':nomme()+' vient de choisir l’anglais. C’est peut-être un recruteur anglophone.','Son parcours':parcours(),...fiche()})}
 /* Temps passé (page visible seulement), part de la page vue, part de chaque vidéo regardée */
 const bas=()=>{if(qui)qui.h=Math.max(qui.h,Math.min(100,Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100)))};
 const vues=()=>VS.forEach(v=>{if(!v.dataset.v||!(v.duration>0))return;let t=0;for(let i=0;i<v.played.length;i++)t+=v.played.end(i)-v.played.start(i);const n=P[v.dataset.v].t;if(qui&&t>0)qui.w[n]=Math.max(qui.w[n]||0,Math.min(100,Math.round(t/v.duration*100)))});
