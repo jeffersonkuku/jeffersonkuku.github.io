@@ -198,7 +198,7 @@ $('boucle').addEventListener('contextmenu',e=>e.preventDefault());
 if(doux()){$('boucle').removeAttribute('autoplay');$('boucle').pause()}
 /* ---- E-mails : seulement quand une vidéo ou un lien est ouvert, puis un résumé à la fin ----
    ?moi  : cet appareil n'est plus compté (à ouvrir une fois sur tes propres appareils)
-   ?de=eiffage : le nom écrit ici est repris dans l'e-mail, pour savoir quel lien a servi */
+   ?de=nom : le nom écrit ici est repris dans l'e-mail, pour savoir quel lien a servi */
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const U=new URLSearchParams(location.search);/* ?moi : cet appareil n'est plus compté ; ?moi=non : il l'est de nouveau. Changer le numéro de jms-visite-2 remet tous les visiteurs à zéro */
 const RECOMPTE=U.get('moi')==='non';try{localStorage.removeItem('jms-visite');if(RECOMPTE)localStorage.removeItem('jms-non')}catch(e){}if(!RECOMPTE&&(U.has('moi')||U.has('test')))ecrire('jms-non',1);
